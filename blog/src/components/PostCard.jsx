@@ -37,20 +37,24 @@ const PostCard = ({ post, user }) => {
 
   function handleComment(id) {
     const toastId = toast.loading("Commenting...");
-    const data = { content: comment, userId: user.id, postId: id };
-    mutateComment(data, {
-      onSuccess: (res) => {
-        toast.success(res.message || "commented successfully", {
-          id: toastId,
-        });
-        handleCloseCommentBox();
+    const data = { comment };
+
+    mutateComment(
+      { data, postId: id },
+      {
+        onSuccess: (res) => {
+          toast.success(res.message || "commented successfully", {
+            id: toastId,
+          });
+          handleCloseCommentBox();
+        },
+        onError: (err) => {
+          toast.error(err.response?.data?.message || "cannot commented", {
+            id: toastId,
+          });
+        },
       },
-      onError: (err) => {
-        toast.error(err.response?.data?.message || "cannot commented", {
-          id: toastId,
-        });
-      },
-    });
+    );
   }
 
   const handleDelete = (id) => {
@@ -73,7 +77,6 @@ const PostCard = ({ post, user }) => {
     const toastId = toast.loading("liking post...");
     likeMutate(data, {
       onSuccess: (res) => {
-        console.log(res.liked);
         const message = res.liked ? "post liked" : "post disliked";
         toast.success(res.message || message, {
           id: toastId,
@@ -95,7 +98,7 @@ const PostCard = ({ post, user }) => {
     >
       <div className="flex justify-between">
         <div className="flex items-center space-x-1">
-          <Avatar color="cyan" src={post?.author_img}>
+          <Avatar color="cyan" src={post?.author?.image}>
             {post?.author?.name[0]}
           </Avatar>
           <div>

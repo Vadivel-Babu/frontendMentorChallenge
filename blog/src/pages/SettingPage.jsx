@@ -64,55 +64,26 @@ const SettingPage = () => {
       toast.error("All fields are required");
       return;
     }
-    // if (!data.password.trim() && data.newPassword.trim()) {
-    //   toast.error("password required");
-    //   return;
-    // }
-    // if (data.password.trim() && !data.newPassword.trim()) {
-    //   toast.error("new password required");
-    //   return;
-    // }
-    // if (
-    //   data.password.trim() &&
-    //   data.newPassword.trim() &&
-    //   !data.confirmPassword.trim()
-    // ) {
-    //   toast.error("confirm password required");
-    //   return;
-    // }
-    // if (
-    //   data.newPassword.trim() &&
-    //   data.confirmPassword.trim() &&
-    //   data.newPassword !== data.confirmPassword
-    // ) {
-    //   toast.error("new password and confirm password not matched");
-    //   return;
-    // }
 
     const formData = new FormData();
 
     formData.append("id", data.id);
     formData.append("name", data.name);
     formData.append("email", data.email);
-    formData.append("password", data.password);
-    //formData.append("newpassword", data.newPassword);
 
-    if (data.img) {
-      formData.append("img", data.img);
+    if (data.img instanceof File) {
+      formData.append("image", data.img);
     }
     //return;
-    mutate(
-      { id: data.id, formData },
-      {
-        onSuccess: (res) => {
-          toast.success(res.message || "Updated successfully");
-          logout();
-        },
-        onError: (err) => {
-          toast.error(err.response?.data?.message || "Update failed");
-        },
+    mutate(formData, {
+      onSuccess: (res) => {
+        toast.success(res.message || "Updated successfully");
+        //logout();
       },
-    );
+      onError: (err) => {
+        toast.error(err.response?.data?.message || "Update failed");
+      },
+    });
   }
   return (
     <div className="container p-2">
@@ -128,69 +99,7 @@ const SettingPage = () => {
           }
         />
         <Input my={8} placeholder="email" value={data?.email} readOnly />
-        {/* <Input
-          my={"sm"}
-          placeholder="password"
-          className="caret-blue-500"
-          type={isVisible ? "text" : "password"}
-          name="password"
-          rightSectionPointerEvents="all"
-          value={data.password}
-          rightSection={
-            <ActionIcon
-              onClick={() => setIsVisible(!isVisible)}
-              variant="transparent"
-              color="gray"
-            >
-              {isVisible ? <FaEyeSlash /> : <FaEye />}
-            </ActionIcon>
-          }
-          onChange={(e) =>
-            setData({ ...data, [e.target.name]: e.target.value })
-          }
-        /> */}
-        {/* <Input
-          my={"sm"}
-          placeholder="new password"
-          className="caret-blue-500"
-          type={isVisiblePwd ? "text" : "password"}
-          name="newPassword"
-          rightSectionPointerEvents="all"
-          value={data.newPassword}
-          rightSection={
-            <ActionIcon
-              onClick={() => setIsVisiblePwd(!isVisiblePwd)}
-              variant="transparent"
-              color="gray"
-            >
-              {isVisiblePwd ? <FaEyeSlash /> : <FaEye />}
-            </ActionIcon>
-          }
-          onChange={(e) =>
-            setData({ ...data, [e.target.name]: e.target.value })
-          }
-        /> */}
-        {/* <Input
-          my={"sm"}
-          placeholder="confirm password"
-          className="caret-blue-500"
-          type={isVisibleNewPwd ? "text" : "password"}
-          name="confirmPassword"
-          rightSectionPointerEvents="all"
-          value={data.confirmPassword}
-          rightSection={
-            <ActionIcon
-              onClick={() => setIsVisibleNewPwd(!isVisibleNewPwd)}
-              variant="transparent"
-              color="gray"
-            >
-              {isVisibleNewPwd ? <FaEyeSlash /> : <FaEye />}
-            </ActionIcon>
-          }
-          onChange={(e) =>
-            setData({ ...data, [e.target.name]: e.target.value })
-          }
-        /> */}
+
         {preview && (
           <>
             <Image src={preview} alt="img" w={200} my={5} radius="md" />

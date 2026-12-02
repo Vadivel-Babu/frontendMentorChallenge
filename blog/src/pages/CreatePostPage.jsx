@@ -38,22 +38,18 @@ const CreatePostPage = () => {
   const { mutate, isPending } = useCreatePost();
 
   function handleCreatePost() {
-    if (!data.title || !data.content || !data.category) {
-      toast.error("All fields required");
-      return;
-    }
-
     const formData = new FormData();
 
     formData.append("title", data.title);
     formData.append("content", data.content);
-    formData.append("category", data.category);
+    formData.append("category_id", data.category);
     formData.append("userId", user.id);
 
     if (data.img) {
-      formData.append("img", data.img);
+      formData.append("image", data.img);
     }
-    console.log([...formData.entries()]);
+    // console.log([...formData.entries()]);
+    // return;
 
     mutate(formData, {
       onSuccess: (res) => {
@@ -86,12 +82,16 @@ const CreatePostPage = () => {
           }
         />
         <Select
-          my={"sm"}
-          onChange={(e) => setData({ ...data, category: e })}
+          my="sm"
           label="Your favorite language"
           placeholder="Pick value"
-          value={data.category}
-          data={["javascript", "php", "python"]}
+          value={data.category ? String(data.category) : null}
+          onChange={(val) => setData({ ...data, category: val })}
+          data={[
+            { value: "2", label: "javaScript" },
+            { value: "1", label: "php" },
+            { value: "3", label: "python" },
+          ]}
         />
         <Textarea
           label="content"

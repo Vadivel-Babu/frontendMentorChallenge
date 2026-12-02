@@ -38,34 +38,34 @@ const PostPage = () => {
   const { mutate: deleteMutate } = useDeletePost();
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data, isLoading } = useGetPostById(id);
+  const { data: post, isLoading } = useGetPostById(id);
 
   function handleComment() {
-    if (!comment.trim().length) {
-      toast.error("filed is empty");
-      return;
-    }
     const toastId = toast.loading("Commenting...");
-    const data = { content: comment, userId: user.id, postId: id };
-    mutate(data, {
-      onSuccess: (res) => {
-        toast.success(res.message || "commented successfully", {
-          id: toastId,
-        });
-        setComment("");
-        setIsOpen(false);
+    const data = { comment };
+    mutate(
+      { postId: id, data },
+      {
+        onSuccess: (res) => {
+          toast.success(res.message || "commented successfully", {
+            id: toastId,
+          });
+          setComment("");
+          setIsOpen(false);
+        },
+        onError: (err) => {
+          toast.error(err.response?.data?.message || "cannot commented", {
+            id: toastId,
+          });
+        },
       },
-      onError: (err) => {
-        toast.error(err.response?.data?.message || "cannot commented", {
-          id: toastId,
-        });
-      },
-    });
+    );
   }
 
   const handleDelete = () => {
     const toastId = toast.loading("Deleting post...");
-    mutate(id, {
+
+    deleteMutate(id, {
       onSuccess: (res) => {
         toast.success(res.message || "Post Deleted successfully", {
           id: toastId,
@@ -91,13 +91,13 @@ const PostPage = () => {
         <Box maw={900} mx={"auto"}>
           <div className="flex justify-between sticky top-0 bg-white p-2.5">
             <div className="flex items-center space-x-1">
-              <Avatar color="cyan" src={data?.post?.author_img}>
-                {data?.post?.author_name[0]}
+              <Avatar color="cyan" src={post?.data?.author?.image}>
+                {post?.data?.author?.name[0]}
               </Avatar>
-              <h1 className="font-semibold ">{data?.post?.author_name}</h1>
+              <h1 className="font-semibold ">{post?.data?.author?.name}</h1>
             </div>
             <div
-              className={`flex items-center space-x-1 ${data?.post?.userId === user.id ? "visible" : "invisible"}`}
+              className={`flex items-center space-x-1 ${post?.data?.author?.id === user.id ? "visible" : "invisible"}`}
             >
               <ActionIcon
                 color="red"
@@ -107,7 +107,7 @@ const PostPage = () => {
                 <MdOutlineDeleteOutline />
               </ActionIcon>
               <ActionIcon
-                onClick={() => navigate(`/edit/${data?.post?.id}`)}
+                onClick={() => navigate(`/edit/${post?.data?.id}`)}
                 color="gray"
                 variant="transparent"
               >
@@ -116,24 +116,24 @@ const PostPage = () => {
             </div>
           </div>
           <h1 className="text-center font-bold text-3xl">
-            {data?.post?.title}
+            {post?.data?.title}
           </h1>
           <div className="text-center font-extrabold text-gray-400">
-            Category: <Badge color="cyan">{data?.post?.category}</Badge>
+            Category: <Badge color="cyan">{post?.data?.category?.name}</Badge>
           </div>
           <div className="my-1 p-1">
             <Image
               h={300}
               radius="md"
-              src={data?.post?.img}
+              src={post?.data?.image}
               fallbackSrc="https://placehold.co/600x400?text=Placeholder"
             />
-            <Text>{data?.post?.content}</Text>
+            <Text>{post?.data?.content}</Text>
           </div>
           <Box mt={10}>
             <div className="flex justify-between items-center mb-1">
               <h1 className="font-bold">
-                Comments: <Badge>{data?.post?.total_comments}</Badge>
+                Comments: <Badge>{post?.data?.comments_count}</Badge>
               </h1>
               <Button onClick={() => setIsOpen(true)}>Add comment</Button>
             </div>
@@ -155,10 +155,17 @@ const PostPage = () => {
                 <Button onClick={handleComment}>submit</Button>
               </div>
             )}
-            {data?.comments?.length > 0 ? (
+            {post?.data?.comments_count > 0 ? (
               <div className="flex-col space-y-1 max-h-70 overflow-y-scroll scrollbar-thin py-1">
-                {data?.comments?.map((comment) => (
-                  <CommentCard key={comment.id} comment={comment} user={user} />
+                {post?.data?.comments?.map((comment) => (
+                  <CommentCard
+                    key={comment.id}
+                    commentId={comment.id}
+                    comment={comment.comment}
+                    commentedUser={comment.user}
+                    user={user}
+                    postId={id}
+                  />
                 ))}{" "}
               </div>
             ) : (

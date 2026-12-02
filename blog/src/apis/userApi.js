@@ -10,8 +10,8 @@ export const signinUser = async (data) => {
   return res.data;
 };
 
-export const updateUser = async ({ id, formData }) => {
-  const res = await api.post(`/user/${id}`, formData, {
+export const updateUser = async (formData) => {
+  const res = await api.post(`/setting`, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

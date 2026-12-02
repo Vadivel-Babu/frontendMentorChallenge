@@ -20,8 +20,6 @@ const HomePage = () => {
   const { data: posts, isLoading } = useGetPosts(appliedFilters);
   const { user } = useContext(AuthContext);
 
-  console.log(posts?.data);
-
   function handleSearch() {
     setAppliedFilters(filters);
   }

@@ -1,17 +1,20 @@
 import api from "./axios";
 
-// CREATE post
-export const createComment = async (data) => {
-  const res = await api.post("/comments", data);
+export const createComment = async ({ postId, data }) => {
+  console.log(postId, data);
+
+  const res = await api.post(`/posts/${postId}/comments`, data);
   return res.data;
 };
 
-export const updateComment = async ({ id, data }) => {
-  const res = await api.put(`/comments/${id}`, data);
+export const updateComment = async ({ postId, id, data }) => {
+  console.log(postId, id, data);
+
+  const res = await api.put(`posts/${postId}/comments/${id}`, data);
   return res.data;
 };
 
-export const deleteComment = async (id) => {
-  const res = await api.delete(`/comments/${id}`);
+export const deleteComment = async ({ postId, id }) => {
+  const res = await api.delete(`posts/${postId}/comments/${id}`);
   return res.data;
 };

@@ -5,6 +5,9 @@ import { AuthContext } from "../context/AuthContext";
 
 const ProfileCard = () => {
   const { user } = useContext(AuthContext);
+  console.log(user);
+
+  console.log(user?.image);
 
   return (
     <div className="hidden md:block">
@@ -19,7 +22,7 @@ const ProfileCard = () => {
           radius="xl"
           size={"xl"}
           className="my-0 mx-auto"
-          src={user?.img}
+          src={user?.image}
         >
           {user?.name[0]}
         </Avatar>

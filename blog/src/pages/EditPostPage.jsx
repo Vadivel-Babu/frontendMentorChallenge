@@ -38,15 +38,16 @@ const EditPostPage = () => {
   });
   const { id } = useParams();
   const { user } = useContext(AuthContext);
-  const { data, isLoading } = useGetPostById(id);
+  const { data: post, isLoading } = useGetPostById(id);
   const { mutate, isPending } = useUpdatePost();
+  //console.log(post);
 
   useEffect(() => {
     setPostData({
-      title: data?.post?.title,
-      content: data?.post?.content,
-      img: data?.post?.img,
-      category: data?.post?.category,
+      title: post?.data?.title,
+      content: post?.data?.content,
+      img: post?.data?.image,
+      category: post?.data?.category?.id,
     });
   }, [isLoading]);
 
@@ -57,21 +58,20 @@ const EditPostPage = () => {
   }, [preview]);
 
   function handleUpdate() {
-    if (!postData.title || !postData.content || !postData.category) {
-      toast.error("All fields required");
-      return;
-    }
-
     const formData = new FormData();
 
     formData.append("title", postData.title);
     formData.append("content", postData.content);
-    formData.append("category", postData.category);
-    formData.append("userId", user.id);
+    formData.append("category_id", postData.category);
+    formData.append("_method", "PUT");
 
-    if (postData.img) {
-      formData.append("img", postData.img);
+    if (postData.img instanceof File) {
+      formData.append("image", postData.img);
     }
+    console.log(postData);
+
+    console.log(formData);
+    // return;
 
     mutate(
       { id, formData },
@@ -118,9 +118,13 @@ const EditPostPage = () => {
               label="Your favorite language"
               placeholder="Pick value"
               name="category"
-              value={postData.category}
+              value={postData.category ? String(postData.category) : null}
               onChange={(e) => setPostData({ ...postData, category: e })}
-              data={["javascript", "php", "python"]}
+              data={[
+                { value: "2", label: "javaScript" },
+                { value: "1", label: "php" },
+                { value: "3", label: "python" },
+              ]}
             />
             <Textarea
               className="caret-blue-500"
