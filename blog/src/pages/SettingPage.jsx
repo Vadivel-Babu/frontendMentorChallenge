@@ -1,10 +1,8 @@
 import {
   Breadcrumbs,
-  Anchor,
   Box,
   Input,
   Button,
-  ActionIcon,
   FileButton,
   Image,
 } from "@mantine/core";
@@ -13,7 +11,7 @@ import { NavLink } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { useEffect } from "react";
 import { useUserUpdate } from "../hooks/useUsers";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+
 import toast from "react-hot-toast";
 
 const items = [
@@ -35,13 +33,15 @@ const SettingPage = () => {
     name: "",
     email: "",
     img: null,
+    profile_image: null,
     password: "",
     newPassword: "",
     confirmPassword: "",
   });
 
   const { mutate, isPending } = useUserUpdate();
-  const { user, logout } = useContext(AuthContext);
+  const { user, updateProfile } = useContext(AuthContext);
+  console.log(user);
 
   useEffect(() => {
     setData({
@@ -49,7 +49,8 @@ const SettingPage = () => {
       id: user?.id,
       name: user?.name,
       email: user?.email,
-      img: user?.img,
+      img: user?.image,
+      profile_image: user?.profile_image,
     });
   }, []);
 
@@ -78,6 +79,8 @@ const SettingPage = () => {
     mutate(formData, {
       onSuccess: (res) => {
         toast.success(res.message || "Updated successfully");
+        updateProfile(res.user);
+
         //logout();
       },
       onError: (err) => {
@@ -99,6 +102,41 @@ const SettingPage = () => {
           }
         />
         <Input my={8} placeholder="email" value={data?.email} readOnly />
+        {data?.img ? (
+          <>
+            <Image src={data?.img} alt="img" w={200} my={5} radius="md" />
+            <Button
+              color="red"
+              mb={"xs"}
+              onClick={() => {
+                setData({ ...data, img: null });
+                //setPreview(null);
+              }}
+            >
+              Delete
+            </Button>
+          </>
+        ) : (
+          <>
+            <Image
+              src={data?.profile_image}
+              alt="img"
+              w={200}
+              my={5}
+              radius="md"
+            />
+            <Button
+              color="red"
+              mb={"xs"}
+              onClick={() => {
+                setData({ ...data, profile_image: null });
+                //setPreview(null);
+              }}
+            >
+              Delete
+            </Button>
+          </>
+        )}
 
         {preview && (
           <>
@@ -115,7 +153,7 @@ const SettingPage = () => {
             </Button>
           </>
         )}
-        {!data?.img && !preview && (
+        {!data?.img && !data?.profile_image && !preview && (
           <FileButton
             my={8}
             accept="image/png,image/jpeg"

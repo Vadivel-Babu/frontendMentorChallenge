@@ -54,7 +54,7 @@ const HomePage = () => {
               <Button onClick={reset}>Reset</Button>
             </div>
           )}
-          <div className="flex-col space-y-1 h-[85dvh] overflow-y-scroll scrollbar-thin py-1">
+          <div className="flex-col space-y-1 h-[85dvh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-1">
             {posts?.data?.map((post) => (
               <PostCard key={post.id} post={post} user={user} />
             ))}

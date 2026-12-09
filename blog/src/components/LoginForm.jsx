@@ -7,18 +7,32 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 const LoginForm = () => {
-  const { mutate, isPending, isError, error, isSuccess } = useLogin();
+  const { mutate, isPending } = useLogin();
   const [data, setData] = useState({ email: "", password: "" });
+  const [mode, setMode] = useState("user");
   const [isVisible, setIsVisible] = useState(false);
   const navigate = useNavigate();
   const { login, user } = useContext(AuthContext);
 
   async function handleLogin() {
-    if (data.email.trim() === "" || data.password.trim() === "") {
-      toast.error("all fields are required");
-      return;
-    }
     mutate(data, {
+      onSuccess: (res) => {
+        toast.success(res.message || "Successfully logged");
+        login(res.user, res.access_token);
+
+        setData({ email: "", password: "" });
+        navigate("/");
+      },
+
+      onError: (err) => {
+        toast.error(err.response?.data?.message || "Something went wrong");
+      },
+    });
+  }
+
+  async function handleDemoLogin() {
+    const demoData = { email: "demo@mail.com", password: "demo" };
+    mutate(demoData, {
       onSuccess: (res) => {
         toast.success(res.message || "Successfully logged");
         login(res.user, res.access_token);
@@ -62,8 +76,19 @@ const LoginForm = () => {
         }
         onChange={(e) => setData({ ...data, [e.target.name]: e.target.value })}
       />
-      <Button loading={isPending} onClick={handleLogin}>
+      <Button loading={mode == "user" && isPending} onClick={handleLogin}>
         login
+      </Button>
+      <Button
+        mx={"sm"}
+        loading={mode == "demo" && isPending}
+        onClick={() => {
+          setMode("demo");
+          setData({ email: "demo@mail.com", password: "demo" });
+          handleDemoLogin();
+        }}
+      >
+        demo user
       </Button>
     </div>
   );
