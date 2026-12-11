@@ -1,5 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 :root {
   --font-size: clamp(1.5rem, 10vw, 50rem);
+  --color-brass: #b5893a;
+  --color-copper: #b8643c;
+  --color-red: #ab0e20;
+  --color-bg: #fcfcd8;
+  --color-white: #ffffff;
+  --color-black: #000000;
 }
 
 *,
@@ -15,6 +25,12 @@ html {
 body {
   margin: 0;
   font-size: 1.6rem;
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  background-color: var(--color-bg);
 }
 
 h1 {
@@ -27,8 +43,25 @@ h2 {
 h1,
 h2 {
   line-height: 1.15;
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
 }
 
 button {
   cursor: pointer;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  padding: clamp(1rem, 5vw, 1.5rem) clamp(1.5rem, 5vw, 2rem);
+  font-size: clamp(1rem, 5vw, 1.8rem);
+  text-transform: capitalize;
+  border: none;
+  border-radius: 1rem;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
 }
