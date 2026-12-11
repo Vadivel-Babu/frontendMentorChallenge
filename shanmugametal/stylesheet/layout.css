@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-yellow);
+  padding: 1rem 2rem;
+
+  .logo {
+    width: clamp(3rem, 5vw, 10rem);
+  }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    a {
+      font-weight: 500;
+      text-transform: capitalize;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+    }
+    & > a:hover {
+      color: var(--color-red);
+    }
+  }
+}
