@@ -5,21 +5,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="stylesheet/base.css" />
     <link rel="stylesheet" href="stylesheet/layout.css" />
-    <title>Document</title>
+    <title>SM</title>
   </head>
   <body>
     <header class="header">
-      <div class="logo">
-        <a href="/">
-          <img src="/images/smlogo.jpeg" class="logo_img" alt="SM"
-        /></a>
+      <div class="container">
+        <div class="logo">
+          <a href="/">
+            <img src="/images/smlogo.jpeg" class="logo_img" alt="SM"
+          /></a>
+        </div>
+        <nav class="nav__links">
+          <a href="">Why Us</a>
+          <a href="">Products</a>
+          <a href="">Contact</a>
+        </nav>
       </div>
-      <nav class="nav__links">
-        <a href="">Why Us</a>
-        <a href="">Products</a>
-        <a href="">Categories</a>
-        <a href="">Contact</a>
-      </nav>
     </header>
+    <main>
+      <section class="hero">
+        <div class="hero__quotes">
+          <h1>quotes</h1>
+          <button>click</button>
+        </div>
+      </section>
+
+      <!-- categories section -->
+
+      <section class="categories" id="category">
+        <h1>Featured Categories</h1>
+        <div class="container">
+          <div class="categories__wrapper">
+            <div class="categories__card">
+              <div class="categories__img--wrapper">
+                <img
+                  class="categories__img"
+                  src="/images/bronze.webp"
+                  alt="bronze"
+                />
+              </div>
+              <h2 class="categories__name">bronze</h2>
+            </div>
+            <div class="categories__card">
+              <div class="categories__img--wrapper">
+                <img
+                  class="categories__img"
+                  src="/images/brass.webp"
+                  alt="brass"
+                />
+              </div>
+              <h2 class="categories__name">brass</h2>
+            </div>
+            <div class="categories__card">
+              <div class="categories__img--wrapper">
+                <img
+                  class="categories__img"
+                  src="/images/copper.jpg"
+                  alt="copper"
+                />
+              </div>
+              <h2 class="categories__name">copper</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- product section -->
+
+      <section class="products" id="product">
+        <h1>Featured Products</h1>
+        <div class="container">
+          <div class="products__wrapper">
+            <div class="products__card">
+              <div class="products__img--wrapper">
+                <img
+                  class="products__img"
+                  src="/images/poojaplate.jpeg"
+                  alt="poojaplate"
+                />
+              </div>
+              <h2 class="products__name">pooja plate</h2>
+            </div>
+            <div class="products__card">
+              <div class="products__img--wrapper">
+                <img
+                  class="products__img"
+                  src="/images/masala dabba.jpeg"
+                  alt="masala dabba"
+                />
+              </div>
+              <h2 class="products__name">masala dabba</h2>
+            </div>
+            <div class="products__card">
+              <div class="products__img--wrapper">
+                <img
+                  class="products__img"
+                  src="/images/sangu plate.jpeg"
+                  alt="sanguplate"
+                />
+              </div>
+              <h2 class="products__name">sangu plate</h2>
+            </div>
+          </div>
+          <button class="products__btn">
+            <a href=""> see products &rarr; </a>
+          </button>
+        </div>
+      </section>
+
+      <!-- Why Us section -->
+
+      <section class="whyus" id="whyus">
+        <h1>why us</h1>
+        <div class="container">
+          <button class="products__btn">
+            <a href=""> About Us &rarr; </a>
+          </button>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

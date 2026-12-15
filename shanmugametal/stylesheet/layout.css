@@ -1,9 +1,14 @@
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   background-color: var(--color-yellow);
   padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+
+  & > .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
   .logo {
     width: clamp(3rem, 5vw, 10rem);
@@ -17,9 +22,87 @@
       font-weight: 500;
       text-transform: capitalize;
       font-size: clamp(1.4rem, 2vw, 2rem);
-    }
-    & > a:hover {
       color: var(--color-red);
     }
+    & > a:hover {
+      color: red;
+    }
   }
+}
+
+/* Hero Section */
+
+.hero {
+  height: calc(100dvh - 105px);
+
+  .hero__quotes {
+    height: 100%;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+      url("/images/brass.png") no-repeat center / cover;
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* Categories & Products Section Style */
+
+.categories,
+.products {
+  margin: 5rem 0;
+  & > h1 {
+    text-align: center;
+    margin: 5rem 0;
+    color: var(--color-red);
+  }
+  .categories__wrapper,
+  .products__wrapper {
+    display: flex;
+    justify-content: space-evenly;
+  }
+
+  .categories__card,
+  .products__card {
+    width: 30rem;
+    border-radius: 2rem;
+    overflow: hidden;
+    background-color: var(--color-white);
+
+    .categories__img--wrapper,
+    .products__img--wrapper {
+      overflow: hidden;
+    }
+
+    .categories__img,
+    .products__img {
+      height: 30rem;
+      object-fit: cover;
+
+      transition: transform 0.3s ease-in-out;
+    }
+    .categories__name,
+    .products__name {
+      text-transform: capitalize;
+      color: var(--color-brass);
+      text-align: center;
+      margin: 1rem 0;
+    }
+    &:hover {
+      .categories__img,
+      .products__img {
+        transform: scale(1.2);
+      }
+    }
+  }
+}
+
+/* products section style */
+
+.products__btn {
+  display: block;
+  margin: 5rem auto;
 }
