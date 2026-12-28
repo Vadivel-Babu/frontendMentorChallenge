@@ -62,3 +62,22 @@ document.addEventListener("DOMContentLoaded", () => {
     yearSpan.textContent = new Date().getFullYear();
   }
 });
+
+//links
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll(".nav__links a");
+
+  navLinks.forEach((link) => {
+    const linkPath = new URL(link.href).pathname;
+
+    // Match exact path (and handle clean URLs if server strips .html)
+    if (
+      currentPath === linkPath ||
+      currentPath.replace(/\.html$/, "") === linkPath.replace(/\.html$/, "")
+    ) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+  });
+});

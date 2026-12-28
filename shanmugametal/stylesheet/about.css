@@ -1,0 +1,186 @@
+/* Shared Container Utility */
+.about-hero__container,
+.about-story__container,
+.about-offerings__container,
+.about-cta__container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* 1. About Hero Section */
+.about-hero {
+  background-color: #1f1a14;
+  color: #fdfbf7;
+  padding: 4rem 0;
+  text-align: center;
+  border-bottom: 3px solid #b8860b;
+
+  .about-hero__badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    background-color: rgba(184, 134, 11, 0.2);
+    border: 1px solid #b8860b;
+    color: #e5b84b;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    margin: 0 auto 1rem auto;
+    max-width: 780px;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 660px;
+    margin: 0 auto;
+    color: #d6cbb3;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+}
+
+/* 2. Our Story & Stats Section */
+.about-story {
+  padding: 4rem 0;
+  background-color: #ffffff;
+
+  .about-story__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+
+    @media (width >= 768px) {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  h2 {
+    font-size: 1.85rem;
+    color: #1f1a14;
+    margin: 0 0 1rem 0;
+  }
+
+  p {
+    color: #3d362d;
+    line-height: 1.7;
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+  }
+
+  .about-story__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+    @media (width >= 480px) and (width < 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .stat-card {
+    background-color: #fdfbf7;
+    border: 1px solid #e6dec8;
+    border-left: 4px solid #b8860b;
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+
+    strong {
+      display: block;
+      font-size: 1.75rem;
+      color: #9a7009;
+      margin-bottom: 0.25rem;
+    }
+
+    span {
+      color: #4a4135;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+  }
+}
+
+/* 3. What We Offer Grid */
+.about-offerings {
+  padding: 4rem 0;
+  background-color: #fdfbf7;
+  border-top: 1px solid #ece4d0;
+  border-bottom: 1px solid #ece4d0;
+
+  h2 {
+    text-align: center;
+    font-size: 1.85rem;
+    color: #1f1a14;
+    margin: 0 0 2.5rem 0;
+  }
+
+  .about-offerings__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .offering-card {
+    background: #ffffff;
+    border: 1px solid #e6dec8;
+    border-radius: 8px;
+    padding: 1.75rem;
+
+    h3 {
+      margin: 0 0 0.75rem 0;
+      color: #1f1a14;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0;
+      color: #4a4135;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+/* 4. Bottom CTA Banner */
+.about-cta {
+  padding: 3.5rem 0;
+  background-color: #ffffff;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.5rem 0;
+    color: #1f1a14;
+    font-size: 1.65rem;
+  }
+
+  p {
+    margin: 0 0 1.75rem 0;
+    color: #5c5346;
+    font-size: 1rem;
+  }
+
+  .about-cta__btn {
+    display: inline-block;
+    padding: 0.85rem 1.75rem;
+    background-color: #b8860b;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #9a7009;
+    }
+  }
+}
