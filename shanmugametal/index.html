@@ -16,9 +16,9 @@
           /></a>
         </div>
         <nav class="nav__links">
-          <a href="">Why Us</a>
-          <a href="">Products</a>
-          <a href="">Contact</a>
+          <a href="/about.html">About Us</a>
+          <a href="/products.html">Products</a>
+          <a href="/contact.html">Contact</a>
         </nav>
       </div>
     </header>
@@ -118,11 +118,189 @@
       <section class="whyus" id="whyus">
         <h1>why us</h1>
         <div class="container">
+          <ul class="whyus__list">
+            <li>
+              60 years of proven trust in authentic brass, bronze, and
+              copperware.
+            </li>
+            <li>
+              Wholesale rates and in-house manufacturing ensure the best prices
+              for both retail and bulk buyers.
+            </li>
+            <li>
+              Pure, heavy-gauge utensils and finely sculpted idols made for
+              daily devotion and lasting durability.
+            </li>
+          </ul>
           <button class="products__btn">
-            <a href=""> About Us &rarr; </a>
+            <a href=""> Read our story &rarr; </a>
           </button>
         </div>
       </section>
+      <!-- Testimonials -->
+      <section class="testimonials">
+        <div class="container">
+          <div class="testimonials__header">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonials__controls">
+              <button
+                class="testimonials__btn testimonials__btn--prev"
+                aria-label="Previous testimonial"
+              >
+                &#8592;
+              </button>
+              <button
+                class="testimonials__btn testimonials__btn--next"
+                aria-label="Next testimonial"
+              >
+                &#8594;
+              </button>
+            </div>
+          </div>
+
+          <div class="testimonials__viewport">
+            <div class="testimonials__track">
+              <!-- Card 1 -->
+              <article class="testimonial__card">
+                <p class="testimonial__quote">
+                  "We have been buying brass pooja items and bronze lamps from
+                  them for over 20 years. The purity and finish are unmatched."
+                </p>
+                <div class="testimonial__author">
+                  <strong>Ramesh Subramanian</strong>
+                  <span>Temple Trust Member</span>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="testimonial__card">
+                <p class="testimonial__quote">
+                  "Direct wholesale pricing helped our retail store increase
+                  margins while offering authentic heavy-gauge copper utensils."
+                </p>
+                <div class="testimonial__author">
+                  <strong>Meenakshi Traders</strong>
+                  <span>Wholesale Partner</span>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="testimonial__card">
+                <p class="testimonial__quote">
+                  "The custom Panchaloha and brass idols we ordered had
+                  intricate detailing. Truly reflects 60 years of
+                  craftsmanship."
+                </p>
+                <div class="testimonial__author">
+                  <strong>Karthik Venkat</strong>
+                  <span>Retail Customer</span>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="testimonial__card">
+                <p class="testimonial__quote">
+                  "Reliable bulk delivery and genuine metal quality. Their
+                  copper water vessels and kitchenware are our top-selling
+                  items."
+                </p>
+                <div class="testimonial__author">
+                  <strong>Anand Kitchenware</strong>
+                  <span>Bulk Buyer</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer class="site-footer">
+      <div class="site-footer__container">
+        <!-- Left: Dynamic Copyright Year -->
+        <p class="site-footer__copyright">
+          &copy; <span id="current-year"></span> Your Shop Name. All rights
+          reserved.
+        </p>
+
+        <!-- Right: Social CTAs with Icons -->
+        <div class="site-footer__socials">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Instagram"
+            class="site-footer__social-link"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Facebook"
+            class="site-footer__social-link"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+              ></path>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a
+            href="https://t.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message us on Telegram"
+            class="site-footer__social-link"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/script/script.js"></script>
   </body>
 </html>
