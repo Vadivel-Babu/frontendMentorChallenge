@@ -23,14 +23,14 @@
     border: 1px solid #b8860b;
     color: #e5b84b;
     border-radius: 999px;
-    font-size: 0.85rem;
+    font-size: clamp(0.85rem, 5vw, 1.3rem);
     font-weight: 600;
     letter-spacing: 0.5px;
     margin-bottom: 1.25rem;
   }
 
   h1 {
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    font-size: clamp(1.85rem, 4vw, 3rem);
     margin: 0 auto 1rem auto;
     max-width: 780px;
     line-height: 1.2;
@@ -40,7 +40,7 @@
     max-width: 660px;
     margin: 0 auto;
     color: #d6cbb3;
-    font-size: 1.05rem;
+    font-size: clamp(1.05rem, 4vw, 1.5rem);
     line-height: 1.6;
   }
 }
@@ -48,7 +48,7 @@
 /* 2. Our Story & Stats Section */
 .about-story {
   padding: 4rem 0;
-  background-color: #ffffff;
+  /* background-color: #ffffff; */
 
   .about-story__container {
     display: grid;
@@ -62,7 +62,7 @@
   }
 
   h2 {
-    font-size: 1.85rem;
+    font-size: clamp(1.85rem, 4vw, 3rem);
     color: #1f1a14;
     margin: 0 0 1rem 0;
   }
@@ -71,7 +71,7 @@
     color: #3d362d;
     line-height: 1.7;
     margin: 0 0 1rem 0;
-    font-size: 1rem;
+    font-size: clamp(1.08rem, 4vw, 1.5rem);
   }
 
   .about-story__stats {
@@ -93,14 +93,14 @@
 
     strong {
       display: block;
-      font-size: 1.75rem;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
       color: #9a7009;
       margin-bottom: 0.25rem;
     }
 
     span {
       color: #4a4135;
-      font-size: 0.95rem;
+      font-size: clamp(0.9rem, 4vw, 1.3rem);
       font-weight: 500;
     }
   }
@@ -115,7 +115,7 @@
 
   h2 {
     text-align: center;
-    font-size: 1.85rem;
+    font-size: clamp(1.85rem, 4vw, 3rem);
     color: #1f1a14;
     margin: 0 0 2.5rem 0;
   }
@@ -139,14 +139,14 @@
     h3 {
       margin: 0 0 0.75rem 0;
       color: #1f1a14;
-      font-size: 1.2rem;
+      font-size: clamp(1.2rem, 4vw, 2rem);
     }
 
     p {
       margin: 0;
       color: #4a4135;
       line-height: 1.6;
-      font-size: 0.95rem;
+      font-size: clamp(0.95rem, 4vw, 1.5rem);
     }
   }
 }
@@ -154,33 +154,18 @@
 /* 4. Bottom CTA Banner */
 .about-cta {
   padding: 3.5rem 0;
-  background-color: #ffffff;
+  /* background-color: #ffffff; */
   text-align: center;
 
   h2 {
     margin: 0 0 0.5rem 0;
     color: #1f1a14;
-    font-size: 1.65rem;
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
   }
 
   p {
     margin: 0 0 1.75rem 0;
     color: #5c5346;
-    font-size: 1rem;
-  }
-
-  .about-cta__btn {
-    display: inline-block;
-    padding: 0.85rem 1.75rem;
-    background-color: #b8860b;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: #9a7009;
-    }
+    font-size: clamp(1rem, 4vw, 1.4rem);
   }
 }

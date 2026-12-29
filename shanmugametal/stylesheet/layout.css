@@ -1,5 +1,5 @@
 .header {
-  background-color: var(--color-yellow);
+  background-color: var(--color-bg);
   padding: 1rem 2rem;
   position: sticky;
   top: 0;
@@ -11,7 +11,7 @@
   }
 
   .logo {
-    width: clamp(3rem, 5vw, 10rem);
+    width: clamp(3rem, 5vw, 8rem);
   }
 
   .nav__links {
@@ -23,15 +23,15 @@
       font-weight: 500;
       text-transform: capitalize;
       font-size: clamp(1.4rem, 2vw, 2rem);
-      color: var(--color-red);
+      color: var(--color-copper);
 
       &:hover {
-        color: red;
+        color: var(--color-red);
       }
 
       &.active,
       &[aria-current="page"] {
-        color: red;
+        color: var(--color-red);
         font-weight: 700;
 
         /* Clean brass underline indicator */
@@ -42,7 +42,7 @@
           bottom: 0;
           width: 100%;
           height: 2px;
-          background-color: red;
+          background-color: var(--color-red);
           border-radius: 2px;
         }
       }
@@ -142,19 +142,103 @@
 }
 
 /* Why us */
-.whyus {
-  & > h1 {
-    text-align: center;
-    margin: 5rem 0;
-    color: var(--color-red);
-  }
-  .whyus__list {
-    margin: 0 auto;
-    max-width: max-content;
-    font-size: clamp(1.8rem, 2vw, 2.8rem);
+.why-us {
+  padding: 4.5rem 1rem;
+  border-block: 1px solid #ece3c4;
 
-    & > li {
-      margin-top: 1.5rem;
+  .why-us__header {
+    text-align: center;
+    margin-bottom: 3rem;
+    & > h1 {
+      color: var(--color-red);
+    }
+  }
+
+  .why-us__eyebrow {
+    display: block;
+    font-size: clamp(0.8rem, 4vw, 1.3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-brass);
+    margin-bottom: 0.4rem;
+  }
+
+  .why-us__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .why-us__card {
+    background-color: #ffffff;
+    border: 1px solid #e6dcc0;
+    border-top: 4px solid var(--color-brass); /* Brass top accent bar */
+    border-radius: 10px;
+    padding: 2rem 1.75rem;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(31, 26, 20, 0.04);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(31, 26, 20, 0.08);
+      border-top-color: var(--color-red);
+    }
+
+    h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      color: #1f1a14;
+    }
+
+    p {
+      margin: 0;
+      color: #4a4135;
+      font-size: clamp();
+      line-height: 1.65;
+    }
+  }
+
+  .why-us__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1.25rem auto;
+    border-radius: 50%;
+    background-color: #fdf6e2;
+    border: 1px solid #e8d59e;
+    color: var(--color-brass);
+    display: grid;
+    place-items: center;
+  }
+
+  .why-us__footer {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  .why-us__link {
+    display: inline-block;
+    color: #9e2a2b;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      color: #781d1e;
+      border-bottom-color: #9e2a2b;
     }
   }
 }
@@ -193,8 +277,8 @@
   }
 
   .testimonials__btn {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: clamp(2.75rem, 4vw, 3.5rem);
+    height: clamp(2.75rem, 4vw, 3.5rem);
     border: 1px solid #b8860b; /* Brass/gold accent */
     background: transparent;
     color: #333;
@@ -203,7 +287,7 @@
     justify-content: center;
 
     cursor: pointer;
-    font-size: 1.2rem;
+    font-size: clamp(1.25rem, 4vw, 2rem);
     transition:
       background-color 0.2s,
       color 0.2s,
@@ -249,7 +333,7 @@
   }
 
   .testimonial__quote {
-    font-size: 1rem;
+    font-size: clamp(1rem, 4vw, 1.5rem);
     line-height: 1.6;
     color: #2c2c2c;
     margin: 0 0 1.5rem 0;
@@ -262,12 +346,12 @@
 
     strong {
       color: #1a1a1a;
-      font-size: 1rem;
+      font-size: clamp(1rem, 4vw, 1.5rem);
     }
 
     span {
       color: #7a6a4f;
-      font-size: 0.875rem;
+      font-size: clamp(0.9rem, 4vw, 1.2rem);
     }
   }
 }
@@ -298,7 +382,7 @@
 
   .site-footer__copyright {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
     color: #cfc4a8;
   }
 
@@ -318,7 +402,7 @@
     border-radius: 6px;
     color: #fdfbf7;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: clamp(0.9rem, 4vw, 1.3rem);
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,

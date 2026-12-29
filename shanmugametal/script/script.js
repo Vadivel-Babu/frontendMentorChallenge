@@ -81,3 +81,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const searchInput = document.getElementById("product-search");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const productCards = document.querySelectorAll(".product-card");
+  const emptyMessage = document.getElementById("products-empty");
+
+  if (!searchInput || !productCards.length) return;
+
+  let activeMetal = "all";
+
+  function filterProducts() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    productCards.forEach((card) => {
+      const cardMetal = card.dataset.metal.toLowerCase();
+      const cardName = card
+        .querySelector(".product-card__name")
+        .textContent.toLowerCase();
+
+      const matchesMetal = activeMetal === "all" || cardMetal === activeMetal;
+      const matchesSearch = cardName.includes(searchTerm);
+
+      if (matchesMetal && matchesSearch) {
+        card.style.display = "";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    emptyMessage.hidden = visibleCount > 0;
+  }
+
+  // Handle metal button clicks
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      activeMetal = btn.dataset.metal;
+      filterProducts();
+    });
+  });
+
+  // Handle live typing in search input
+  searchInput.addEventListener("input", filterProducts);
+});

@@ -1,0 +1,242 @@
+.products-page {
+  background-color: #fdfbe8;
+  padding: 3.5rem 1rem 5rem 1rem;
+  min-height: 84dvh;
+
+  .products-page__header {
+    text-align: center;
+    margin-bottom: 2.25rem;
+
+    .products-page__eyebrow {
+      display: block;
+      font-size: clamp(0.85rem, 4vw, 1.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-brass);
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      color: #9e2a2b;
+    }
+  }
+
+  /* Controls Bar (Search + Metal Filter Pills) */
+  .products-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    background: #ffffff;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #e6dcc0;
+
+    @media (width >= 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .products-search {
+    position: relative;
+    flex: 1;
+    max-width: 100%;
+
+    @media (width >= 768px) {
+      max-width: 360px;
+    }
+
+    svg {
+      position: absolute;
+      left: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7a6a4f;
+      pointer-events: none;
+    }
+
+    .products-search__input {
+      width: 100%;
+      padding: 0.65rem 0.95rem 0.65rem 2.6rem;
+      border: 1px solid #d4c8ae;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: clamp(0.95rem, 4vw, 1.3rem);
+      color: #1f1a14;
+      background-color: #fdfbf7;
+      box-sizing: border-box;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #b8860b;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+      }
+    }
+  }
+
+  .products-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.55rem 1.15rem;
+    border: 1px solid #d4c8ae;
+    background-color: #fdfbf7;
+    color: #3d362d;
+    border-radius: 999px;
+    font-size: clamp(0.95rem, 4vw, 1.3rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      border-color: #b8860b;
+      color: #1f1a14;
+    }
+
+    &.active {
+      background-color: #9e2a2b;
+      border-color: #9e2a2b;
+      color: #ffffff;
+    }
+  }
+
+  /* Responsive Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @media (width >= 540px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (width >= 900px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Product Card */
+  .product-card {
+    background-color: #ffffff;
+    border: 1px solid #e6dcc0;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(31, 26, 20, 0.08);
+
+      img {
+        transform: scale(1.04);
+      }
+    }
+
+    .product-card__img-wrap {
+      aspect-ratio: 4 / 3;
+      background-color: #f7f3e6;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+      }
+    }
+
+    .product-card__body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .product-card__metal {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      font-size: clamp(0.95rem, 4vw, 1.3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-radius: 4px;
+
+      /* Distinct subtle metallic tints */
+      &.product-card__metal--brass {
+        background-color: #fdf3d1;
+        color: #8a6305;
+        border: 1px solid #ebd38a;
+      }
+
+      &.product-card__metal--bronze {
+        background-color: #f3ece1;
+        color: #6b4c2a;
+        border: 1px solid #d6c3ad;
+      }
+
+      &.product-card__metal--copper {
+        background-color: #fce9e2;
+        color: #9c4221;
+        border: 1px solid #eabaa8;
+      }
+    }
+
+    .product-card__name {
+      margin: 0;
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      color: #1f1a14;
+      line-height: 1.4;
+    }
+  }
+
+  .products-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #5c5346;
+    font-size: 1.05rem;
+  }
+  .product-card__wa-btn {
+    margin-top: auto; /* Pins button cleanly to bottom of card */
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background-color: #1f7a44; /* Deep classic emerald green that pairs well with brass/cream */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #175e34;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}
