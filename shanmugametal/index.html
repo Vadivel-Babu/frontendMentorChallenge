@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="stylesheet/base.css" />
     <link rel="stylesheet" href="stylesheet/layout.css" />
+    <link rel="stylesheet" href="stylesheet/home.css" />
     <title>SM</title>
   </head>
   <body>
@@ -19,10 +20,54 @@
           /></a>
         </div>
         <nav class="nav__links">
+          <a href="/">Home</a>
           <a href="/about.html">About Us</a>
           <a href="/products.html">Products</a>
           <a href="/contact.html">Contact</a>
         </nav>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-open-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="26"
+            height="26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="nav__links--mobile">
+          <div class="nav__drawer-header">
+            <span class="nav__drawer-title">Menu</span>
+            <button
+              type="button"
+              class="nav-close"
+              id="nav-close-btn"
+              aria-label="Close navigation menu"
+            >
+              &times;
+            </button>
+          </div>
+          <nav id="mobile-nav" aria-label="Main navigation">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About Us</a>
+            <a href="/products.html">Products</a>
+            <a href="/contact.html">Contact</a>
+          </nav>
+        </div>
       </div>
     </header>
     <main>

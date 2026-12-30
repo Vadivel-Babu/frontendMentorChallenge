@@ -130,3 +130,23 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle live typing in search input
   searchInput.addEventListener("input", filterProducts);
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const navMenu = document.querySelector(".nav__links--mobile");
+  const openBtn = document.getElementById("nav-open-btn");
+  const closeBtn = document.getElementById("nav-close-btn");
+
+  function openMenu() {
+    navMenu.classList.add("is-open");
+  }
+
+  function closeMenu() {
+    navMenu.classList.remove("is-open");
+  }
+
+  // Open on hamburger click
+  openBtn.addEventListener("click", openMenu);
+
+  // Close ONLY when user clicks the close button
+  closeBtn?.addEventListener("click", closeMenu);
+});

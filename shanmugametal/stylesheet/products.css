@@ -225,7 +225,7 @@
     background-color: #1f7a44; /* Deep classic emerald green that pairs well with brass/cream */
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
     font-weight: 600;
     border-radius: 6px;
     box-sizing: border-box;
@@ -233,10 +233,6 @@
 
     &:hover {
       background-color: #175e34;
-    }
-
-    svg {
-      flex-shrink: 0;
     }
   }
 }
